@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonflow Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d2142;--dusk:#343a6b;--petal:#f3f1fb;--lilac:#b9aee6;--leaf:#a9cbb7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--petal);font:1.05rem/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.8rem,8vw,5.5rem)}
+h2{font-size:2.2rem;margin-bottom:1.5rem}
+h3{font-size:1.4rem}
+a{color:inherit}
+nav,section,footer{max-width:68rem;margin:auto;padding:1.5rem}
+section{padding-block:4rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+nav div{display:flex;gap:1.5rem}
+nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;min-height:75vh}
+.hero p{max-width:30rem;margin:1.5rem 0 2rem;color:var(--lilac)}
+.btn{display:inline-block;background:var(--leaf);color:var(--night);padding:.8rem 1.6rem;border:0;border-radius:2rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.moon{width:min(100%,22rem);aspect-ratio:1;border-radius:50%;justify-self:center;background:radial-gradient(circle at 35% 35%,#fff,var(--lilac) 60%,var(--dusk));box-shadow:0 0 6rem #b9aee666}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.5rem}
+.classes div{border-top:2px solid var(--lilac);padding-top:1rem}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:.9rem .5rem;border-bottom:1px solid var(--dusk)}
+.breathe{text-align:center}
+#orb{width:9rem;height:9rem;margin:2.5rem auto;border-radius:50%;background:var(--lilac);transition:transform 4s ease-in-out}
+#orb.in{transform:scale(1.4)}
+footer{color:var(--lilac);border-top:1px solid var(--dusk)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.moon{width:60%}}
+@media(prefers-reduced-motion:reduce){#orb{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <strong>Moonflow Yoga</strong>
+  <div><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#breathe">Breathe</a></div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Slow down with the evening</h1>
+    <p>Gentle, small-group yoga for people who spend all day in a chair and want to feel at home in their body again.</p>
+    <a class="btn" href="#schedule">See class times</a>
+  </div>
+  <div class="moon" aria-hidden="true"></div>
+</section>
+
+<section id="classes">
+  <h2>Our classes</h2>
+  <div class="classes">
+    <div><h3>Sunrise Flow</h3><p>60 minutes of steady movement to wake up your hips, back and shoulders.</p></div>
+    <div><h3>Moon Yin</h3><p>75 minutes of long, supported poses held quietly by low light.</p></div>
+    <div><h3>First Steps</h3><p>45 minutes for complete beginners. Mats and blocks are provided.</p></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <h2>Weekly schedule</h2>
+  <table>
+    <tr><th>Day</th><th>Time</th><th>Class</th></tr>
+    <tr><td>Monday</td><td>6:30 am</td><td>Sunrise Flow</td></tr>
+    <tr><td>Wednesday</td><td>7:00 pm</td><td>Moon Yin</td></tr>
+    <tr><td>Saturday</td><td>9:00 am</td><td>First Steps</td></tr>
+  </table>
+</section>
+
+<section id="breathe" class="breathe">
+  <h2>Take one breath with us</h2>
+  <div id="orb"></div>
+  <p id="cue" aria-live="polite">Press the button and follow the circle.</p>
+  <p><button class="btn" id="start">Start breathing</button></p>
+</section>
+
+<footer>Moonflow Yoga is a fictional studio, built as a portfolio project by YOUR NAME.</footer>
+
+<script>
+const orb = document.getElementById('orb');
+const cue = document.getElementById('cue');
+const btn = document.getElementById('start');
+btn.onclick = () => {
+  btn.disabled = true;
+  orb.classList.add('in');
+  cue.textContent = 'Breathe in…';
+  setTimeout(() => { orb.classList.remove('in'); cue.textContent = 'Breathe out…'; }, 4000);
+  setTimeout(() => { cue.textContent = 'Nicely done.'; btn.disabled = false; }, 8000);
+};
+</script>
+</body>
+</html>
